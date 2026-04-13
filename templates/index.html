@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNetAI | Your Indian Cyber Security Guide</title>
+    <meta name="description" content="SafeNetAI helps you detect and stay safe from Indian cyber threats like UPI scams, OTP frauds, and phishing.">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar -->
+        <aside>
+            <div class="logo">
+                <i class="fas fa-shield-check"></i>
+                <span>SafeNetAI</span>
+            </div>
+            
+            <div class="quick-links">
+                <div class="link-card" onclick="window.location.href='tel:1930'">
+                    <i class="fas fa-phone-flip"></i>
+                    <h4>Call 1930</h4>
+                    <p>National Cyber Helpline</p>
+                </div>
+                <div class="link-card" onclick="window.open('https://cybercrime.gov.in', '_blank')">
+                    <i class="fas fa-landmark"></i>
+                    <h4>Cybercrime Portal</h4>
+                    <p>File official complaint</p>
+                </div>
+                <div class="link-card" id="tips-btn">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>Safety Tips</h4>
+                    <p>Daily digital checkup</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">
+                    <strong>SafeNetAI</strong> is your assistant for a secure digital India.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main>
+            <header>
+                <div class="header-info">
+                    <h2 style="font-size: 1.1rem; color: var(--text-primary);">Security Assistant</h2>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary);">Analyzing threats in real-time</p>
+                </div>
+                <div class="status-badge">
+                    <div class="dot"></div>
+                    <span>System Active</span>
+                </div>
+            </header>
+
+            <div id="chat-messages">
+                <div class="message ai-message">
+                    <strong>Namaste!</strong> I am <strong>SafeNetAI</strong>.<br><br>
+                    I understand you might be facing a stressful situation. Please don't worry — you are not alone. I am here to help you step-by-step. Tell me what happened.
+                    <br><br>
+                    <strong>Or choose a category:</strong>
+                    <div class="category-cards">
+                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('blackmail')">
+                            <i class="fas fa-person-harassing"></i>
+                            <span>Women & Children Safety</span>
+                        </div>
+                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('money deducted')">
+                            <i class="fas fa-money-check-dollar"></i>
+                            <span>Online Financial Fraud</span>
+                        </div>
+                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('job scam')">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <span>Other Cyber Crimes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <input type="text" id="user-input" placeholder="Explain what happened (e.g., 'I got a suspicious SMS')..." autocomplete="off">
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
