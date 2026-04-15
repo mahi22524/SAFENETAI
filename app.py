@@ -1,5 +1,8 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_file
 from brain import get_brain
+from context_data import SAFETY_TIPS
+from complaint_engine import format_complaint_text, generate_pdf
+import io
 from context_data import SAFETY_TIPS
 import random
 import os
@@ -49,6 +52,25 @@ def get_tips():
     # Return 3 random unique tips
     tips = random.sample(SAFETY_TIPS, min(3, len(SAFETY_TIPS)))
     return jsonify(tips)
+
+@app.route('/generate_complaint', methods=['POST'])
+def generate_complaint():
+    data = request.json
+    text_report = format_complaint_text(data)
+    return jsonify({"success": True, "report": text_report})
+
+@app.route('/download_pdf', methods=['POST'])
+def download_pdf():
+    data = request.json
+    text_report = format_complaint_text(data)
+    pdf_bytes = generate_pdf(text_report)
+    
+    return send_file(
+        io.BytesIO(pdf_bytes),
+        mimetype='application/pdf',
+        as_attachment=True,
+        download_name='Formal_Complaint_SafeNetAI.pdf'
+    )
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

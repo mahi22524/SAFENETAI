@@ -2,16 +2,16 @@ SCENARIOS = [
     {
         "category": "Women & Children Safety",
         "patterns": [
-            "threat",
-            "blackmail",
-            "photos",
-            "scared",
-            "money demand",
-            "sextortion",
+            "Blackmail / Threat",
+            "Harassment",
+            "Fake Profile",
+            "Account Hacked",
+            "Someone is asking for money using my photos/videos",
+            "morphed",
             "nude",
-            "morphed"
+            "sextortion"
         ],
-        "understanding": "This appears to be an online blackmail attempt where the attacker is trying to scare you.",
+        "understanding": "This appears to be an online threat where the attacker is trying to scare you.",
         "why_this_happens": [
             "This is a common cybercrime targeting women",
             "Attackers use fear to force payment",
@@ -41,19 +41,13 @@ SCENARIOS = [
     {
         "category": "Online Financial Fraud",
         "patterns": [
-            "kyc",
-            "otp",
-            "upi",
-            "money lost",
-            "bank",
-            "link",
-            "phonepe",
-            "gpay",
-            "paytm",
-            "sms",
-            "deducted"
+            "OTP Shared",
+            "UPI Fraud (GPay / PhonePe / Paytm)",
+            "Fake KYC Link",
+            "Suspicious SMS / Email",
+            "Job Scam Payment"
         ],
-        "understanding": "This looks like a financial scam (phishing / UPI / OTP fraud), commonly seen in India.",
+        "understanding": "This looks like a financial scam (phishing / UPI / OTP bank fraud), commonly seen in India.",
         "why_this_happens": [
             "Banks never send KYC links via SMS",
             "UPI PIN is only for sending money",
@@ -82,13 +76,11 @@ SCENARIOS = [
     {
         "category": "Other Cyber Crimes",
         "patterns": [
-            "job scam",
-            "social media hacked",
-            "fake call",
-            "unknown fraud",
-            "facebook account",
-            "instagram hacked",
-            "password"
+            "Social Media Hacked",
+            "Fake Job Offer",
+            "Impersonation",
+            "Suspicious Call",
+            "Unknown Link Clicked"
         ],
         "understanding": "This appears to be a cyber-related issue. Let me help you understand it.",
         "why_this_happens": [

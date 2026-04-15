@@ -41,7 +41,7 @@ class CyberBrain:
             return {
                 "success": False,
                 "score": float(best_score),
-                "message": "I understand this is a stressful situation. Please don't worry — you are not alone. I will help you step-by-step. Tell me what happened."
+                "message": "I understand this may be stressful. Don’t worry — I am here to help you. Could you please provide a few more details about what happened?"
             }
 
 # Singleton instance

@@ -1,96 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeNetAI | Your Indian Cyber Security Guide</title>
-    <meta name="description" content="SafeNetAI helps you detect and stay safe from Indian cyber threats like UPI scams, OTP frauds, and phishing.">
-    
+    <title>SafeNetAI | Your Digital Safety Assistant</title>
+    <meta name="description"
+        content="SafeNetAI helps you detect and stay safe from cyber threats like UPI scams, OTP frauds, and phishing.">
+
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
     <div id="app-container">
-        <!-- Sidebar -->
-        <aside>
+        <!-- Main Top Bar -->
+        <header class="app-header">
             <div class="logo">
                 <i class="fas fa-shield-check"></i>
                 <span>SafeNetAI</span>
             </div>
-            
-            <div class="quick-links">
-                <div class="link-card" onclick="window.location.href='tel:1930'">
-                    <i class="fas fa-phone-flip"></i>
-                    <h4>Call 1930</h4>
-                    <p>National Cyber Helpline</p>
+            <nav class="header-nav">
+                <a href="#">Help</a>
+                <a href="#">FAQ</a>
+                <a href="#">Contact</a>
+                <div class="urgent-action" onclick="window.location.href='tel:1930'">
+                    <i class="fas fa-phone-flip"></i> Call 1930
                 </div>
-                <div class="link-card" onclick="window.open('https://cybercrime.gov.in', '_blank')">
-                    <i class="fas fa-landmark"></i>
-                    <h4>Cybercrime Portal</h4>
-                    <p>File official complaint</p>
-                </div>
-                <div class="link-card" id="tips-btn">
-                    <i class="fas fa-user-shield"></i>
-                    <h4>Safety Tips</h4>
-                    <p>Daily digital checkup</p>
-                </div>
-            </div>
+            </nav>
+        </header>
 
-            <div class="sidebar-footer">
-                <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">
-                    <strong>SafeNetAI</strong> is your assistant for a secure digital India.
-                </p>
-            </div>
-        </aside>
+        <main id="main-content">
+            <!-- MODULE 1: Slider Section -->
+            <div class="slider-container" id="module-1">
+                <h1 class="slider-title">Your Digital Safety Assistant</h1>
+                <p class="slider-subtitle">Select an area where you need help securely.</p>
 
-        <!-- Main Chat Area -->
-        <main>
-            <header>
-                <div class="header-info">
-                    <h2 style="font-size: 1.1rem; color: var(--text-primary);">Security Assistant</h2>
-                    <p style="font-size: 0.75rem; color: var(--text-secondary);">Analyzing threats in real-time</p>
+                <!-- Live Stats Strip -->
+                <div class="live-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span><strong>Cyber Cases Reported Today:</strong> 12,345</span>
+                    </div>
+                    <div class="stat-item alert-high">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <span><strong>UPI Fraud Alerts:</strong> High</span>
+                    </div>
                 </div>
-                <div class="status-badge">
-                    <div class="dot"></div>
-                    <span>System Active</span>
-                </div>
-            </header>
 
-            <div id="chat-messages">
-                <div class="message ai-message">
-                    <strong>Namaste!</strong> I am <strong>SafeNetAI</strong>.<br><br>
-                    I understand you might be facing a stressful situation. Please don't worry — you are not alone. I am here to help you step-by-step. Tell me what happened.
-                    <br><br>
-                    <strong>Or choose a category:</strong>
-                    <div class="category-cards">
-                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('blackmail')">
-                            <i class="fas fa-person-harassing"></i>
-                            <span>Women & Children Safety</span>
+                <!-- Category Cards -->
+                <div class="slider-track">
+                    <!-- Slide 1 -->
+                    <div class="slide-card" onclick="if(window.openModule2) window.openModule2('women_safety')">
+                        <img src="/static/img/women.jpeg" alt="Women & Child Safety"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/f8fafc/64748b?text=Women+%26+Child+Safety';">
+                        <div class="slide-label">
+                            <h3>Women & Child Safety</h3>
+                            <ul class="card-features">
+                                <li><i class="fas fa-check-circle"></i> Stop Blackmail & Threats</li>
+                                <li><i class="fas fa-check-circle"></i> Report Online Harassment</li>
+                                <li><i class="fas fa-check-circle"></i> Secure Hacked Accounts</li>
+                            </ul>
                         </div>
-                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('money deducted')">
-                            <i class="fas fa-money-check-dollar"></i>
-                            <span>Online Financial Fraud</span>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide-card" onclick="if(window.openModule2) window.openModule2('financial')">
+                        <img src="/static/img/financal.jpeg" alt="Online Financial Fraud"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/f8fafc/64748b?text=Online+Financial+Fraud';">
+                        <div class="slide-label">
+                            <h3>Online Financial Fraud</h3>
+                            <ul class="card-features">
+                                <li><i class="fas fa-check-circle"></i> Recover Lost Money</li>
+                                <li><i class="fas fa-check-circle"></i> Report UPI / Bank Scams</li>
+                                <li><i class="fas fa-check-circle"></i> Block Phishing Links</li>
+                            </ul>
                         </div>
-                        <div class="category-card" onclick="if(window.sendCategory) window.sendCategory('job scam')">
-                            <i class="fas fa-triangle-exclamation"></i>
-                            <span>Other Cyber Crimes</span>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide-card" onclick="if(window.openModule2) window.openModule2('other')">
+                        <img src="/static/img/cyber.jpeg" alt="Other Cyber Crimes"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/f8fafc/64748b?text=Other+Cyber+Crimes';">
+                        <div class="slide-label">
+                            <h3>Other Cyber Crimes</h3>
+                            <ul class="card-features">
+                                <li><i class="fas fa-check-circle"></i> Stop Impersonators</li>
+                                <li><i class="fas fa-check-circle"></i> Report Fake Jobs</li>
+                                <li><i class="fas fa-check-circle"></i> Identify Scams</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
+        </main>
 
-            <div class="input-area">
-                <div class="input-container">
-                    <input type="text" id="user-input" placeholder="Explain what happened (e.g., 'I got a suspicious SMS')..." autocomplete="off">
-                    <button id="send-btn">Send</button>
+        <!-- Floating Action Buttons -->
+        <div class="fab-container">
+            <button class="fab-btn fab-report" onclick="window.open('https://cybercrime.gov.in', '_blank')">
+                <i class="fas fa-siren-on"></i> 🚨 Report Now
+            </button>
+            <button class="fab-btn fab-tips"
+                onclick="alert('Safety Tip: Never share your OTP with anyone, even if they claim to be from a bank!')">
+                <i class="fas fa-lightbulb"></i> 💡 Safety Tips
+            </button>
+        </div>
+
+        <!-- App Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>SafeNetAI</h3>
+                    <p>Securing your digital footprint.</p>
+                </div>
+                <div class="footer-contact">
+                    <p><i class="fas fa-envelope"></i> support@safenetai.com</p>
+                    <p><i class="fas fa-phone"></i> Helpline: 1930</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Help</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
                 </div>
             </div>
-        </main>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SafeNetAI. All rights reserved.</p>
+            </div>
+        </footer>
     </div>
 
     <!-- JS Scripts -->
     <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
 </body>
+
 </html>
